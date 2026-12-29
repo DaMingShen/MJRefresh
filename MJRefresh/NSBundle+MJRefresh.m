@@ -41,6 +41,7 @@
  @"zh-Hant"   //.繁体
  @"en"        //.英语
  @"vi"        //.越南语
+ @"th"        //.泰语
  @"hu"        //.匈牙利语
  @"it"        //.意大利语
  @"ru"        //.俄语
@@ -60,15 +61,15 @@
  */
 + (NSString *)mj_localizedStringForKey:(NSString *)key value:(NSString *)value
 {
-    NSString *language = MJRefreshConfig.defaultConfig.languageCode;
-    // 如果配置中没有配置语言
-    if (!language) {
-        // （iOS获取的语言字符串比较不稳定）目前框架只处理en、zh-Hans、zh-Hant三种情况，其他按照系统默认处理
-        language = [NSLocale preferredLanguages].firstObject;
-    }
-    // 从MJRefresh.bundle中查找资源
-    NSBundle *bundle = [NSBundle bundleWithPath:[[NSBundle mj_refreshBundle] pathForResource:language ofType:@"lproj"]];
-    return [bundle localizedStringForKey:key value:value table:nil];
+    NSString *language = MJRefreshConfig.defaultConfig.languageCode ?: [NSLocale preferredLanguages].firstObject;
+    NSBundle *refreshBundle = [self mj_refreshBundle];
+    // 匹配带地区的语言代码，找不到匹配资源时使用英语。
+    NSArray<NSString *> *preferences = language.length ? @[language, @"en"] : @[@"en"];
+    NSString *localization = [NSBundle preferredLocalizationsFromArray:refreshBundle.localizations ?: @[]
+                                                       forPreferences:preferences].firstObject ?: @"en";
+    NSString *path = [refreshBundle pathForResource:localization ofType:@"lproj"];
+    NSBundle *bundle = path ? [NSBundle bundleWithPath:path] : nil;
+    return [bundle localizedStringForKey:key value:value table:nil] ?: (value.length ? value : key);
 }
 
 @end

@@ -1,0 +1,16 @@
+"MJRefreshHeaderIdleText" = "ดึงลงเพื่อรีเฟรช";
+"MJRefreshHeaderPullingText" = "ปล่อยเพื่อรีเฟรช";
+"MJRefreshHeaderRefreshingText" = "กำลังรีเฟรช...";
+
+"MJRefreshAutoFooterIdleText" = "แตะหรือดึงขึ้นเพื่อโหลดเพิ่มเติม";
+"MJRefreshAutoFooterRefreshingText" = "กำลังโหลด...";
+"MJRefreshAutoFooterNoMoreDataText" = "ไม่มีข้อมูลเพิ่มเติม";
+
+"MJRefreshBackFooterIdleText" = "ดึงขึ้นเพื่อโหลดเพิ่มเติม";
+"MJRefreshBackFooterPullingText" = "ปล่อยเพื่อโหลดเพิ่มเติม";
+"MJRefreshBackFooterRefreshingText" = "กำลังโหลด...";
+"MJRefreshBackFooterNoMoreDataText" = "ไม่มีข้อมูลเพิ่มเติม";
+
+"MJRefreshHeaderLastTimeText" = "อัปเดตล่าสุด: ";
+"MJRefreshHeaderDateTodayText" = "วันนี้";
+"MJRefreshHeaderNoneLastDateText" = "ไม่มีบันทึก";
